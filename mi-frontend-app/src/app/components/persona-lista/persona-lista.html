@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">Listado de Personas</h3>
+      <button class="btn btn-light btn-sm">Nueva Persona</button>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover mt-3">
+          <thead class="table-dark">
+            <tr>
+              <th>Nombre</th>
+              <th>Apellidos</th>
+              <th>Celular</th>
+              <th>CI</th>
+              <th>Ciudad / País</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of listaPersonas">
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.apellidos }}</td>
+              <td>{{ p.numeroCelular }}</td>
+              <td>{{ p.numeroCI }}</td>
+              <td>{{ p.ciudad }}, {{ p.pais }}</td>
+              <td class="text-center">
+                <button class="btn btn-warning btn-sm me-2">Editar</button>
+                <button (click)="borrarPersona(p.idPersona)" class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+            <tr *ngIf="listaPersonas.length === 0">
+              <td colspan="6" class="text-center text-muted">No hay registros disponibles.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

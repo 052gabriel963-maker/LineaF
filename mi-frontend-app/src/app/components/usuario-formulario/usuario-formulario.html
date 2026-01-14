@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-secondary text-white">
+      <h3>Nueva Cuenta de Usuario</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="formUsuario" (ngSubmit)="guardar()">
+        
+        <div class="mb-3">
+          <label class="form-label">Nombre de Usuario</label>
+          <input type="text" 
+                 formControlName="NombreUsuario" 
+                 class="form-control" 
+                 placeholder="Ej: jperales">
+          <div class="text-danger" *ngIf="formUsuario.get('NombreUsuario')?.invalid && formUsuario.get('NombreUsuario')?.touched">
+            <small>El nombre de usuario es obligatorio.</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" 
+                 formControlName="Contrasenia" 
+                 class="form-control" 
+                 placeholder="********">
+          <div class="text-danger" *ngIf="formUsuario.get('Contrasenia')?.invalid && formUsuario.get('Contrasenia')?.touched">
+            <small>La contraseña debe tener al menos 4 caracteres.</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Asociar a Personal de Control</label>
+          <select formControlName="IdControl" class="form-select">
+            <option value="">-- Seleccione un responsable --</option>
+            <option *ngFor="let c of listaControles" [value]="c.idPersona">
+              {{ c.nombre }} {{ c.apellidos }} (CI: {{ c.numeroCI }})
+            </option>
+          </select>
+          <div class="text-danger" *ngIf="formUsuario.get('IdControl')?.invalid && formUsuario.get('IdControl')?.touched">
+            <small>Debe seleccionar un responsable de control.</small>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/usuarios">
+            Cancelar
+          </button>
+          <button type="submit" 
+                  [disabled]="formUsuario.invalid" 
+                  class="btn btn-primary">
+            Guardar Usuario
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Listado de Choferes</h2>
+    <button class="btn btn-success" routerLink="/choferes/nuevo">
+      <i class="bi bi-plus-circle"></i> Nuevo Chofer
+    </button>
+  </div>
+
+  <table class="table table-hover mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>C.I.</th>
+        <th>Acciones</th>
+        <th>C.I.</th>
+        <th>Celular</th>
+        <th>Ubicación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let chofer of listaChoferes">
+        <td>{{ chofer.nombre }}</td>
+        <td>{{ chofer.apellidos }}</td> 
+        <td>{{ chofer.numeroCI }}</td>
+        <td>{{ chofer.numeroCI }}</td>
+        <td>{{ chofer.numeroCelular }}</td>
+        <td>{{ chofer.ciudad }}, {{ chofer.pais }}</td>
+        
+        <td>
+          <button class="btn btn-warning btn-sm me-2" [routerLink]="['/choferes/editar', chofer.idPersona]">
+            Editar
+          </button>
+          
+          <button (click)="borrarChofer(chofer.idPersona)" class="btn btn-danger btn-sm">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

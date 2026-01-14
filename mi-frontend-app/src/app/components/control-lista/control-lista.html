@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between">
+    <h2>Personal de Control</h2>
+    <button class="btn btn-primary" routerLink="/controles/nuevo">Nuevo Control</button>
+  </div>
+  <table class="table table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre Completo</th>
+        <th>C.I.</th>
+        <th>Celular</th>
+        <th>Ubicación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of listaControles">
+        <td>{{ c.nombre }} {{ c.apellidos }}</td>
+        <td>{{ c.numeroCI }}</td>
+        <td>{{ c.numeroCelular }}</td>
+        <td>{{ c.ciudad }}, {{ c.pais }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

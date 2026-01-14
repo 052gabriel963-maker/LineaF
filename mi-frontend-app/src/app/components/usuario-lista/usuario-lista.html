@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Gestión de Cuentas de Usuario</h2>
+    <button class="btn btn-primary" routerLink="/usuarios/nuevo">
+      <i class="bi bi-person-plus"></i> Nuevo Usuario
+    </button>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre de Usuario</th>
+            <th>Responsable (Personal Control)</th>
+            <th>C.I. Responsable</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of listaUsuarios">
+            <td>{{ usuario.idUsuario }}</td>
+            <td><strong>{{ usuario.nombreUsuario }}</strong></td>
+            <td>{{ usuario.control?.nombre }} {{ usuario.control?.apellidos }}</td>
+            <td>{{ usuario.control?.numeroCI }}</td>
+            <td class="text-center">
+              <button class="btn btn-outline-danger btn-sm" (click)="eliminar(usuario.idUsuario)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="listaUsuarios.length === 0">
+            <td colspan="5" class="text-center text-muted">No hay usuarios registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
